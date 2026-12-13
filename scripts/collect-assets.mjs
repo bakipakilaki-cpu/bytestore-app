@@ -48,7 +48,8 @@ if (platform === "macOS") {
   copy(one(path.join(bundle, "msi"), (n) => n.endsWith(".msi"), ".msi"), "Bytestore-Windows.msi");
 } else if (platform === "Linux") {
   const bundle = path.join(root, "release/bundle");
-  withSig(one(path.join(bundle, "appimage"), (n) => n.endsWith(".AppImage"), ".AppImage"), "Bytestore-Linux.AppImage");
+  // Only Bytestore's own file: the folder also holds the linuxdeploy tools (also .AppImage).
+  withSig(one(path.join(bundle, "appimage"), (n, e) => n.startsWith("Bytestore") && n.endsWith(".AppImage") && !e.isDirectory(), ".AppImage"), "Bytestore-Linux.AppImage");
   copy(one(path.join(bundle, "deb"), (n) => n.endsWith(".deb"), ".deb"), "Bytestore-Linux.deb");
 } else if (platform === "Android") {
   const apks = find(path.resolve("src-tauri/gen/android/app/build/outputs/apk"), (n) => n.endsWith(".apk") && !n.includes("unsigned"));

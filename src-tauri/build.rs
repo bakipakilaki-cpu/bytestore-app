@@ -8,7 +8,7 @@ fn main() {
         "clear_cache", "open_folder", "set_shortcut", "system_accent", "screen_insets", "check_store_update",
         "apply_store_update", "take_pending_link", "open_external", "install_permission",
         "app_resumed", "set_window_theme", "emu_refresh", "emu_install", "emu_launch",
-        "emu_uninstall", "emu_start",
+        "emu_uninstall", "emu_start", "emu_run",
     ];
     tauri_build::try_build(
         tauri_build::Attributes::new().app_manifest(tauri_build::AppManifest::new().commands(COMMANDS)),

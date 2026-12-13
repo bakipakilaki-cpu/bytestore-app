@@ -42,6 +42,8 @@ export interface EmuApp { version: string; versionCode: number; ours: boolean }
 export interface EmuState {
   supported: boolean; checked: boolean; busy: boolean; adb: string; avds: string[];
   devices: EmuDevice[]; apps: Record<string, Record<string, EmuApp>>; starting?: string | null;
+  /** Apps waiting for an emulator to start. */
+  waiting?: string[];
 }
 export interface Settings {
   language: string; theme: string; material: string; accent: string; installDir?: string | null;
@@ -67,6 +69,7 @@ export const api = {
   emuLaunch: (appId: string, serial: string) => invoke<void>("emu_launch", { appId, serial }),
   emuUninstall: (appId: string, serial: string) => invoke<void>("emu_uninstall", { appId, serial }),
   emuStart: (avd: string) => invoke<void>("emu_start", { avd }),
+  emuRun: (appId: string) => invoke<void>("emu_run", { appId }),
   refresh: () => invoke<void>("refresh"),
   install: (appId: string, version?: string | null) => invoke<number>("install", { appId, version: version ?? null }),
   repair: (appId: string) => invoke<number>("repair", { appId }),

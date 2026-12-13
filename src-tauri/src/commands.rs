@@ -356,6 +356,11 @@ pub async fn emu_uninstall(engine: E<'_>, app_id: String, serial: String) -> Res
 }
 
 #[tauri::command]
+pub async fn emu_run(engine: E<'_>, app_id: String) -> Result<(), String> {
+    engine.inner().emu_run(&app_id).await
+}
+
+#[tauri::command]
 pub async fn emu_start(engine: E<'_>, avd: String) -> Result<(), String> {
     engine.inner().emu_start(&avd).await
 }

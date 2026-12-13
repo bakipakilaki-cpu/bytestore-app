@@ -147,6 +147,9 @@ jobs:
           java-version: 21
 
       - uses: android-actions/setup-android@v3
+        with:
+          # The default list asks for "tools", which newer SDK managers no longer have.
+          packages: platform-tools
 
       - name: NDK
         run: |

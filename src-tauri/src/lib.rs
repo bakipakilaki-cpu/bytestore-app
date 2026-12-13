@@ -224,6 +224,7 @@ pub fn run() {
             commands::emu_launch,
             commands::emu_uninstall,
             commands::emu_start,
+            commands::emu_run,
             commands::check_store_update,
             commands::apply_store_update,
             commands::take_pending_link,

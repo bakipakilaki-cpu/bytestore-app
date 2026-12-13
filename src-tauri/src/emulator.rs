@@ -51,6 +51,8 @@ pub struct EmuState {
     pub apps: BTreeMap<String, BTreeMap<String, EmuApp>>,
     /// The virtual phone being started.
     pub starting: Option<String>,
+    /// Apps waiting for an emulator to start, to be installed and opened on it.
+    pub waiting: Vec<String>,
 }
 
 /// What Bytestore installed on emulators: package → (store version, build number).
@@ -233,11 +235,22 @@ pub fn parse_devices(out: &str) -> Vec<(String, String, String)> {
         .collect()
 }
 
+/// Android Studio's emulator-N also answers on 127.0.0.1:N+1; that is the same phone.
+fn same_as_emulator(serial: &str, all: &[(String, String, String)]) -> bool {
+    let port = serial.strip_prefix("127.0.0.1:").or_else(|| serial.strip_prefix("localhost:")).and_then(|p| p.parse::<u32>().ok());
+    port.is_some_and(|p| all.iter().any(|(s, _, _)| *s == format!("emulator-{}", p.saturating_sub(1))))
+}
+
 pub fn devices(adb: &Path) -> Vec<EmuDevice> {
     let out = run(adb, &["devices", "-l"], Duration::from_secs(10)).unwrap_or_default();
+    let all = parse_devices(&out);
     let mut list = vec![];
-    for (serial, state, model) in parse_devices(&out) {
+    for (serial, state, model) in all.iter().cloned() {
         if !valid_serial(&serial) {
+            continue;
+        }
+        if same_as_emulator(&serial, &all) {
+            let _ = run(adb, &["disconnect", &serial], Duration::from_secs(5));
             continue;
         }
         let emulator = serial.starts_with("emulator-") || serial.starts_with("127.0.0.1:") || serial.starts_with("localhost:");
@@ -345,11 +358,38 @@ pub fn launch(adb: &Path, serial: &str, package: &str) -> Result<(), String> {
     if !valid_package(package) || !valid_serial(serial) {
         return Err("Unknown app.".into());
     }
+    // The app's start screen, opened like a tap on its icon (newer Android ignores "monkey").
+    let out = run(
+        adb,
+        &["-s", serial, "shell", "cmd", "package", "resolve-activity", "--brief", "-a", "android.intent.action.MAIN", "-c", "android.intent.category.LAUNCHER", package],
+        Duration::from_secs(20),
+    )?;
+    if let Some(comp) = launcher_component(&out, package) {
+        let out = run(
+            adb,
+            &["-s", serial, "shell", "am", "start", "-a", "android.intent.action.MAIN", "-c", "android.intent.category.LAUNCHER", "-n", &comp],
+            Duration::from_secs(20),
+        )?;
+        if !out.contains("Error") {
+            return Ok(());
+        }
+    }
+    // Older Android without "cmd package".
     let out = run(adb, &["-s", serial, "shell", "monkey", "-p", package, "-c", "android.intent.category.LAUNCHER", "1"], Duration::from_secs(20))?;
     if out.contains("No activities found") || out.contains("monkey aborted") {
         return Err("The app could not be opened on the emulator.".into());
     }
     Ok(())
+}
+
+/// "package/.Activity" from `cmd package resolve-activity --brief`, only with safe characters
+/// (the text goes through the emulator's shell).
+fn launcher_component(out: &str, package: &str) -> Option<String> {
+    out.lines()
+        .map(str::trim)
+        .filter(|l| l.starts_with(&format!("{package}/")))
+        .find(|l| l.len() > package.len() + 1 && l.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '/')))
+        .map(str::to_string)
 }
 
 pub fn uninstall(adb: &Path, serial: &str, package: &str) -> Result<(), String> {
@@ -387,7 +427,12 @@ pub fn start_avd(emulator: &Path, name: &str) -> Result<(), String> {
 
 /// Emulators that listen for ADB on this computer (BlueStacks, LDPlayer, MEmu, Nox…).
 pub fn connect_known(adb: &Path) {
-    let ports = [5555u16, 5556, 5557, 5565, 21503, 62001, 62025];
+    // Ports of Android Studio emulators already listed are the same phones: skip them.
+    let listed = parse_devices(&run(adb, &["devices"], Duration::from_secs(10)).unwrap_or_default());
+    let ports: Vec<u16> = [5555u16, 5556, 5557, 5565, 21503, 62001, 62025]
+        .into_iter()
+        .filter(|p| !same_as_emulator(&format!("127.0.0.1:{p}"), &listed))
+        .collect();
     let handles: Vec<_> = ports
         .iter()
         .map(|p| {
@@ -445,6 +490,22 @@ mod tests {
     fn errors_are_plain() {
         assert!(install_error("adb: failed to install x.apk: Failure [INSTALL_FAILED_NO_MATCHING_ABIS: Failed to extract native libraries]").contains("processor"));
         assert!(install_error("Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: Package x signatures do not match]").contains("signed by someone else"));
+    }
+
+    #[test]
+    fn one_phone_once() {
+        let all = parse_devices("emulator-5554\tdevice\n127.0.0.1:5555\tdevice\n127.0.0.1:5565\tdevice\n");
+        assert!(same_as_emulator("127.0.0.1:5555", &all));
+        assert!(!same_as_emulator("127.0.0.1:5565", &all));
+        assert!(!same_as_emulator("emulator-5554", &all));
+    }
+
+    #[test]
+    fn start_screen() {
+        let out = "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.aistudio.braipay.qxzrtv/com.example.MainActivity\n";
+        assert_eq!(launcher_component(out, "com.aistudio.braipay.qxzrtv").as_deref(), Some("com.aistudio.braipay.qxzrtv/com.example.MainActivity"));
+        assert_eq!(launcher_component("No activity found", "a.b"), None);
+        assert_eq!(launcher_component("a.b/.Main$Inner;rm", "a.b"), None);
     }
 
     #[test]

@@ -550,7 +550,9 @@ impl Engine {
             let mut emu = self.emu.lock().unwrap();
             if let Some(f) = fresh {
                 let starting = emu.starting.clone();
+                let waiting = std::mem::take(&mut emu.waiting);
                 *emu = f;
+                emu.waiting = waiting;
                 // Still starting until it shows up ready.
                 emu.starting = starting.filter(|_| !emu.devices.iter().any(|d| d.state == "ready"));
             }
@@ -666,32 +668,26 @@ impl Engine {
     async fn finish_emulator_install(self: &Arc<Self>, app: &App, job: &Job, serial: &str, dest: &Path, title: &str) -> Result<String, String> {
         let adb = self.adb()?;
         let package = app.android.as_ref().map(|a| a.package.clone()).unwrap_or_default();
-        // adb only takes files whose name ends in .apk: give the checked download that name.
-        let apk = dest.with_file_name(format!("{}.apk", dest.file_name().unwrap_or_default().to_string_lossy()));
-        std::fs::rename(dest, &apk).map_err(|e| e.to_string())?;
-        let (s, d, downgrade) = (serial.to_string(), apk.clone(), job.action == "downgrade");
+        // The checked file stays in Bytestore's cache, so installing it again needs no download.
+        let (s, d, downgrade) = (serial.to_string(), dest.to_path_buf(), job.action == "downgrade");
         let a2 = adb.clone();
-        let res = tauri::async_runtime::spawn_blocking(move || crate::emulator::install(&a2, &s, &d, downgrade)).await.map_err(|e| e.to_string());
-        match res {
-            Ok(Ok(())) => {
-                let _ = std::fs::remove_file(&apk);
-            }
-            Ok(Err(e)) | Err(e) => {
-                // Keep the checked file, so "Retry" does not download it again.
-                let _ = std::fs::rename(&apk, dest);
-                return Err(e);
-            }
-        }
+        tauri::async_runtime::spawn_blocking(move || crate::emulator::install(&a2, &s, &d, downgrade)).await.map_err(|e| e.to_string())??;
         // Remember the build, so the store's version name is shown for it.
-        let (s, p) = (serial.to_string(), package.clone());
-        let found = tauri::async_runtime::spawn_blocking(move || crate::emulator::installed(&adb, &s, &[p])).await.unwrap_or_default();
+        let (s, p, a2) = (serial.to_string(), package.clone(), adb.clone());
+        let found = tauri::async_runtime::spawn_blocking(move || crate::emulator::installed(&a2, &s, &[p])).await.unwrap_or_default();
         let code = found.get(&package).map(|f| f.1).unwrap_or(0);
-        self.emu_mem.lock().unwrap().ours.insert(package, (job.version.clone(), code));
+        self.emu_mem.lock().unwrap().ours.insert(package.clone(), (job.version.clone(), code));
         self.save_emu_mem();
         let name = self.emu.lock().unwrap().devices.iter().find(|x| x.serial == serial).map(|x| x.name.clone()).unwrap_or_else(|| serial.to_string());
+        // Open it right away: one click from "Install" to the running app.
+        let (s, p) = (serial.to_string(), package.clone());
+        let opened = tauri::async_runtime::spawn_blocking(move || crate::emulator::launch(&adb, &s, &p)).await.map_err(|e| e.to_string()).and_then(|r| r);
         let me = self.clone();
         tauri::async_runtime::spawn(async move { me.emu_refresh(false).await });
-        Ok(self.t(&format!("{title} is on {name}."), &format!("{title} je na {name}.")))
+        Ok(match opened {
+            Ok(()) => self.t(&format!("{title} is open on {name}."), &format!("{title} je otvoren na {name}.")),
+            Err(_) => self.t(&format!("{title} is on {name}."), &format!("{title} je na {name}.")),
+        })
     }
 
     fn emu_package(&self, app_id: &str) -> Result<String, String> {
@@ -721,6 +717,87 @@ impl Engine {
         self.save_emu_mem();
         self.emu_refresh(false).await;
         Ok(())
+    }
+
+    /// One click on a computer: uses a running emulator or starts one, installs or updates
+    /// the app when needed, then opens it. Works in the background; problems come as a message.
+    pub async fn emu_run(self: &Arc<Self>, app_id: &str) -> Result<(), String> {
+        self.emu_package(app_id)?;
+        self.adb()?;
+        {
+            let mut emu = self.emu.lock().unwrap();
+            if emu.waiting.iter().any(|a| a == app_id) {
+                return Ok(());
+            }
+            emu.waiting.push(app_id.to_string());
+        }
+        self.changed();
+        let (me, id) = (self.clone(), app_id.to_string());
+        tauri::async_runtime::spawn(async move {
+            let res = me.emu_run_inner(&id).await;
+            me.emu.lock().unwrap().waiting.retain(|a| a != &id);
+            me.changed();
+            if let Err(e) = res {
+                me.toast("error", &e, Some(&id));
+            }
+        });
+        Ok(())
+    }
+
+    async fn emu_run_inner(self: &Arc<Self>, app_id: &str) -> Result<(), String> {
+        let serial = self.emu_ready_device(app_id).await?;
+        let device = self.device_for(Some(&serial));
+        let beta = self.settings.lock().unwrap().include_beta;
+        let latest = self.catalog.read().unwrap().app(app_id).and_then(|a| a.latest_for(&device, beta).map(|(v, _)| v.version.clone()));
+        let have = self.emu.lock().unwrap().apps.get(&serial).and_then(|m| m.get(app_id)).map(|a| a.version.clone());
+        let current = match (&have, &latest) {
+            (Some(h), Some(l)) => !version::is_newer(l, h),
+            (Some(_), None) => true,
+            _ => false,
+        };
+        if current {
+            return self.emu_launch(app_id, &serial).await;
+        }
+        // Download (or take it from the cache), install, then it opens by itself.
+        self.enqueue_emu(app_id, None, &serial).map(|_| ())
+    }
+
+    /// A ready emulator: one that is running, else the first virtual phone, started now.
+    async fn emu_ready_device(self: &Arc<Self>, app_id: &str) -> Result<String, String> {
+        let pick = |me: &Self| -> Option<String> {
+            let emu = me.emu.lock().unwrap();
+            let ready: Vec<&crate::emulator::EmuDevice> = emu.devices.iter().filter(|d| d.state == "ready").collect();
+            ready
+                .iter()
+                .find(|d| emu.apps.get(&d.serial).is_some_and(|m| m.contains_key(app_id)))
+                .or(ready.first())
+                .map(|d| d.serial.clone())
+        };
+        self.emu_refresh(true).await;
+        if let Some(s) = pick(self) {
+            return Ok(s);
+        }
+        let (booting, avd) = {
+            let emu = self.emu.lock().unwrap();
+            (emu.starting.is_some() || emu.devices.iter().any(|d| d.state == "booting"), emu.avds.first().cloned())
+        };
+        if !booting {
+            let avd = avd.ok_or_else(|| {
+                self.t(
+                    "No emulator found. Install Android Studio and make a virtual phone, or turn on ADB in BlueStacks.",
+                    "Nije pronađen emulator. Instaliraj Android Studio i napravi virtuelni telefon, ili uključi ADB u BlueStacks-u.",
+                )
+            })?;
+            self.emu_start(&avd).await?;
+        }
+        for _ in 0..40 {
+            tokio::time::sleep(Duration::from_secs(5)).await;
+            self.emu_refresh(false).await;
+            if let Some(s) = pick(self) {
+                return Ok(s);
+            }
+        }
+        Err(self.t("The emulator did not start in time. Try again.", "Emulator se nije pokrenuo na vreme. Probaj ponovo."))
     }
 
     /// Opens an Android Studio virtual phone and checks until it is ready (up to 3 minutes).
@@ -882,7 +959,9 @@ impl Engine {
         let name = file.url.rsplit('/').next().unwrap_or("download").split('?').next().unwrap_or("download");
         let name: String = name.chars().filter(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '_')).collect();
         let name = if name.is_empty() { "download".to_string() } else { name };
-        Some(self.paths.downloads.join(format!("{name}.bytestore-{}", sha8(&file.sha256))))
+        // For an emulator the file ends in .apk (adb needs that) and stays in the cache.
+        let ext = if target.is_some() { ".apk" } else { "" };
+        Some(self.paths.downloads.join(format!("{name}.bytestore-{}{ext}", sha8(&file.sha256))))
     }
 
     /// Runs queued jobs one by one, for as long as the app runs.
@@ -970,6 +1049,12 @@ impl Engine {
         let lang = self.lang();
         let title = app.title(&lang);
         let dest = self.download_path_for(&job.app_id, &job.version, job.target.as_deref()).unwrap();
+        if job.target.is_some() && !dest.exists() {
+            // A file from an earlier version of Bytestore (without .apk): use it, no new download.
+            if let Some(old) = dest.to_str().and_then(|d| d.strip_suffix(".apk")).map(PathBuf::from) {
+                let _ = std::fs::rename(old, &dest);
+            }
+        }
 
         self.wait_for_network(job.id, rx).await?;
 

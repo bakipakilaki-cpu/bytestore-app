@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-emu-run"
+description = "Enables the emu_run command without any pre-configured scope."
+commands.allow = ["emu_run"]
+
+[[permission]]
+identifier = "deny-emu-run"
+description = "Denies the emu_run command without any pre-configured scope."
+commands.deny = ["emu_run"]

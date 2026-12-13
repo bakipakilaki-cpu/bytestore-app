@@ -105,8 +105,9 @@ export function actions(app: App, big = false) {
     case "emu": {
       const ej = emuJob(app.id);
       if (ej) box.append(jobBox(ej, !big));
-      else if (big) box.append(h("span", { class: "muted small" }, t("emuOnly")));
-      else box.append(btn(t("emuInstall"), "ghost", () => emuQuick(app)));
+      else if (snap().emulator.waiting?.includes(app.id)) box.append(h("span", { class: "muted small", role: "status" }, t("emuWaiting")));
+      // One click: starts the emulator if needed, installs or updates, then opens the app.
+      else box.append(btn(emuHas(app) ? t("emuRun") : t("emuInstall"), big ? "primary" : "ghost", () => api.emuRun(app.id).catch(report)));
       break;
     }
     case "none": box.append(h("span", { class: "muted small" }, big ? t("notForThis", { list: platformsOf(app) }) : t("notAvailable"))); break;
@@ -135,19 +136,6 @@ function emuLook(scan = false) {
 function emuLatest(app: App): string | undefined {
   const beta = snap().settings.includeBeta;
   return app.versions.find((v) => v.files.android && (beta || !v.channel || v.channel === "stable"))?.version;
-}
-
-/** Card button: straight to the only running emulator, else to the app page. */
-function emuQuick(app: App) {
-  const e = snap().emulator;
-  const ready = e.devices.filter((d) => d.state === "ready");
-  if (ready.length === 1 && !e.apps[ready[0].serial]?.[app.id]) {
-    api.emuInstall(app.id, ready[0].serial).then(() => toast(t("startedDownload"), "info")).catch(report);
-    return;
-  }
-  if (!e.checked) emuLook();
-  go(`#/app/${app.id}`);
-  setTimeout(() => document.getElementById("emu")?.scrollIntoView({ block: "start" }), 60);
 }
 
 function emuStateText(d: EmuDevice): string {

@@ -38,6 +38,7 @@
     "allow-emu-launch",
     "allow-emu-uninstall",
     "allow-emu-start",
+    "allow-emu-run",
     "allow-check-store-update",
     "allow-apply-store-update",
     "allow-take-pending-link",
