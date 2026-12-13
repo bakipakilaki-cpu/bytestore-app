@@ -6,7 +6,7 @@
 cargo test --manifest-path src-tauri/Cargo.toml --lib          # Rust unit tests
 cargo test --manifest-path src-tauri/Cargo.toml --test e2e     # download → verify → install → uninstall, local server
 npx tsc --noEmit                                                # TypeScript
-cd site && node --test test/                                    # catalog generator and pages
+cd site && node --test test/*.test.mjs                           # catalog generator and pages
 ```
 
 The unit tests cover version order, catalog parsing and file choice, safe unzip/untar (zip-slip,
