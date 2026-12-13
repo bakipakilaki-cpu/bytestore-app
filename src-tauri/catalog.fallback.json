@@ -1,14 +1,73 @@
 {
   "schema": 1,
-  "generated": "2026-12-13T09:16:12Z",
+  "generated": "2026-12-13T09:58:53Z",
   "site": "https://popovicbranko.com",
   "store": {
     "name": "Bytestore",
     "repo": "bakipakilaki-cpu/bytestore-app",
     "page": "https://popovicbranko.com/get/",
     "discord": "https://discord.gg/fJEQhsTEmh",
-    "latest": null,
-    "files": {}
+    "latest": "0.1.0",
+    "files": {
+      "android": {
+        "url": "https://github.com/bakipakilaki-cpu/bytestore-app/releases/download/store-v0.1.0/Bytestore-Android.apk",
+        "size": 34443513,
+        "sha256": "f3a4c342390881c62aec5d19cb95a0dbf93fcd915f2d5cd624df1a39182520c6",
+        "kind": "apk",
+        "minSdk": 26
+      },
+      "windows": [
+        {
+          "url": "https://github.com/bakipakilaki-cpu/bytestore-app/releases/download/store-v0.1.0/Bytestore-Windows-Setup.exe",
+          "size": 3366143,
+          "sha256": "074b2059f267a73c5f96209b1c598a6efd0fdd7a76332182754fd712d0a31e1e",
+          "kind": "exe-installer",
+          "arch": "x64",
+          "silentArgs": [
+            "/S"
+          ]
+        },
+        {
+          "url": "https://github.com/bakipakilaki-cpu/bytestore-app/releases/download/store-v0.1.0/Bytestore-Windows.msi",
+          "size": 4788224,
+          "sha256": "ef6c0d17b30db1f4601849229d55e2fa62837d361a3d9afd91fbec91eea88c11",
+          "kind": "msi",
+          "arch": "x64"
+        }
+      ],
+      "macos": [
+        {
+          "url": "https://github.com/bakipakilaki-cpu/bytestore-app/releases/download/store-v0.1.0/Bytestore-macOS.dmg",
+          "size": 9696921,
+          "sha256": "37742c5dc97312d6d2dbb0c678da8d8f0e4a3f12916fee55041d7fd287630505",
+          "kind": "dmg",
+          "arch": "universal"
+        },
+        {
+          "url": "https://github.com/bakipakilaki-cpu/bytestore-app/releases/download/store-v0.1.0/Bytestore-macOS.zip",
+          "size": 9247119,
+          "sha256": "b6828d2ce9c551b87e529dc6bbb78ba9fccc2e92ed7522988373df66bf4f4daf",
+          "kind": "zip",
+          "arch": "universal"
+        }
+      ],
+      "linux": [
+        {
+          "url": "https://github.com/bakipakilaki-cpu/bytestore-app/releases/download/store-v0.1.0/Bytestore-Linux.AppImage",
+          "size": 84343288,
+          "sha256": "13f56bd438fa690b92ba9123ccdb395194cc147b1325be5560c00303eb883134",
+          "kind": "appimage",
+          "arch": "x86_64"
+        },
+        {
+          "url": "https://github.com/bakipakilaki-cpu/bytestore-app/releases/download/store-v0.1.0/Bytestore-Linux.deb",
+          "size": 6281908,
+          "sha256": "b2841cee8a291148652a449a55b21f27fd7e42fea632c9321ac5a732b536b169",
+          "kind": "deb",
+          "arch": "x86_64"
+        }
+      ]
+    }
   },
   "categories": [
     {
