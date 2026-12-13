@@ -103,6 +103,8 @@ export function actions(app: App, big = false) {
       break;
     case "web": box.append(btn(t("openWeb"), "ghost", () => openUrl(st.url))); break;
     case "emu": {
+      // Learn what is on the emulators, so the button says "Run" for apps already there.
+      if (!snap().emulator.checked) emuLook();
       const ej = emuJob(app.id);
       if (ej) box.append(jobBox(ej, !big));
       else if (snap().emulator.waiting?.includes(app.id)) box.append(h("span", { class: "muted small", role: "status" }, t("emuWaiting")));
