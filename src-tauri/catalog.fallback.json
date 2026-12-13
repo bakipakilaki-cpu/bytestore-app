@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "generated": "2026-12-13T08:31:19Z",
+  "generated": "2026-12-13T09:14:49Z",
   "site": "https://popovicbranko.com",
   "store": {
     "name": "Bytestore",
     "repo": "bakipakilaki-cpu/bytestore-app",
     "page": "https://popovicbranko.com/get/",
-    "discord": "",
+    "discord": "https://discord.gg/QXEmV5XH8",
     "latest": null,
     "files": {}
   },
