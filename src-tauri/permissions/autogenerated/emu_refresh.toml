@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-emu-refresh"
+description = "Enables the emu_refresh command without any pre-configured scope."
+commands.allow = ["emu_refresh"]
+
+[[permission]]
+identifier = "deny-emu-refresh"
+description = "Denies the emu_refresh command without any pre-configured scope."
+commands.deny = ["emu_refresh"]

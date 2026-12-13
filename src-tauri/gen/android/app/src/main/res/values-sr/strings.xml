@@ -1,0 +1,4 @@
+<resources>
+    <string name="downloads_channel">Preuzimanja</string>
+    <string name="downloading">Bytestore preuzima</string>
+</resources>

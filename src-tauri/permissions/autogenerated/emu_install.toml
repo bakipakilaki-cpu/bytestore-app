@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-emu-install"
+description = "Enables the emu_install command without any pre-configured scope."
+commands.allow = ["emu_install"]
+
+[[permission]]
+identifier = "deny-emu-install"
+description = "Denies the emu_install command without any pre-configured scope."
+commands.deny = ["emu_install"]

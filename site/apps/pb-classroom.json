@@ -1,0 +1,29 @@
+{
+  "id": "pb-classroom",
+  "name": { "en": "PB Classroom", "sr": "PB Classroom" },
+  "developer": "Branko Popović",
+  "icon": "",
+  "screenshots": [],
+  "summary": {
+    "en": "Full-screen school desktop for classroom computers, with Google school services, split screen and quick homework sending. In Serbian.",
+    "sr": "Školska radna površina preko celog ekrana za računare u učionici, sa Google školskim servisima, podeljenim ekranom i brzim slanjem domaćih zadataka."
+  },
+  "description": {
+    "en": "PB Classroom turns a classroom computer into a simple school desktop for students and teachers. It runs in full screen (kiosk mode) with a desktop, taskbar and Start menu, and it cannot be closed by accident with Cmd+Q or Alt+F4, only with its own Exit button.\n\nOpen several windows side by side: 50:50 split, a 2x2 grid, or ready layouts such as Classroom + Docs. \"Send to teacher\" fills in the subject, title, your name, class, the teacher's email and a link to your work, then opens Gmail with the message ready to send.\n\nWhen the app closes it deletes cookies, sign-ins, passwords, history and cache, so the next student starts clean. A built-in store adds learning tools such as GeoGebra, Scratch, Wikipedia, Duolingo and PhET, or any web address. Light or dark theme at every start. The whole interface is in Serbian (Latin).",
+    "sr": "PB Classroom pretvara računar u učionici u jednostavnu školsku radnu površinu za učenike i nastavnike. Radi preko celog ekrana (kiosk režim), sa radnom površinom, trakom zadataka i Start menijem, i ne može slučajno da se zatvori sa Cmd+Q ili Alt+F4, već samo svojim dugmetom za izlaz.\n\nViše prozora jedan pored drugog: podela 50:50, mreža 2x2 ili gotovi rasporedi kao što je Učionica + Dokumenti. „Pošalji nastavniku” popunjava predmet, naslov, ime i prezime, odeljenje, imejl nastavnika i link ka radu, pa otvara Gmail sa porukom spremnom za slanje.\n\nPri zatvaranju aplikacija briše kolačiće, prijave, lozinke, istoriju i keš, pa sledeći učenik počinje od nule. Ugrađena prodavnica dodaje obrazovne alate kao što su GeoGebra, Scratch, Vikipedija, Duolingo i PhET, ili bilo koju veb adresu. Svetla ili tamna tema pri svakom pokretanju. Ceo interfejs je na srpskom (latinica)."
+  },
+  "categories": ["education"],
+  "links": { "source": "https://github.com/bakipakilaki-cpu/PB-Classroom" },
+  "github": { "repo": "bakipakilaki-cpu/PB-Classroom", "tagPrefix": "v" },
+  "assets": {
+    "windows": [
+      { "match": "PB-Classroom-{version}-Windows.zip", "kind": "zip", "arch": "x64" },
+      { "match": "PB-Classroom-{version}-Windows.exe", "kind": "exe", "arch": "x64" }
+    ],
+    "macos": [{ "match": "PB-Classroom-{version}-macOS.zip", "kind": "zip" }],
+    "linux": [{ "match": "PB-Classroom-{version}-Linux.tar.gz", "kind": "tar.gz", "arch": "x86_64" }]
+  },
+  "windows": { "exe": "PB Classroom.exe" },
+  "macos": { "bundleId": "com.popovicbranko.pbclassroom", "app": "PB Classroom.app" },
+  "linux": { "exe": "pbclass-app" }
+}

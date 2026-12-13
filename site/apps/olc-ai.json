@@ -1,0 +1,36 @@
+{
+  "id": "olc-ai",
+  "name": { "en": "OLC AI", "sr": "OLC AI" },
+  "developer": "Branko Popović",
+  "icon": "https://olcai.web.app/icon.svg",
+  "screenshots": [],
+  "summary": {
+    "en": "AI assistant that can see your screen, with a shortcut overlay, chat and a coding studio. Desktop and Android.",
+    "sr": "AI asistent koji vidi vaš ekran, sa malim prozorom na prečicu, četom i prostorom za programiranje. Za računar i Android."
+  },
+  "description": {
+    "en": "OLC Desktop is an AI assistant that can see your screen. Press the global shortcut (Cmd+Shift+S on macOS, Win+Shift+S or Alt+Shift+S on Windows and Linux) to open a small overlay over any app. It also has chat, a coding studio, and mouse and command automation on your computer.\n\nModels: OLC Fast (Groq) and OLC Smart (Gemini). Paid plans are activated with a code.\n\nOLC Phone for Android opens the web version, olcai.web.app.",
+    "sr": "OLC Desktop je AI asistent koji vidi vaš ekran. Pritisnite globalnu prečicu (Cmd+Shift+S na macOS-u, Win+Shift+S ili Alt+Shift+S na Windows-u i Linux-u) i iznad bilo koje aplikacije otvoriće se mali prozor. Ima i čet, prostor za programiranje i automatsko upravljanje mišem i komandama na računaru.\n\nModeli: OLC Fast (Groq) i OLC Smart (Gemini). Plaćeni paketi se aktiviraju kodom.\n\nOLC Phone za Android otvara veb verziju, olcai.web.app."
+  },
+  "categories": ["tools"],
+  "links": {
+    "website": "https://olcai.web.app/",
+    "source": "https://github.com/bakipakilaki-cpu/OLC-AI"
+  },
+  "github": { "repo": "bakipakilaki-cpu/OLC-AI", "tagPrefix": "v" },
+  "assets": {
+    "android": [{ "match": "OLC-Phone-*.apk", "kind": "apk", "minSdk": 26 }],
+    "windows": [
+      { "match": "OLC.Desktop.Setup.*.exe", "kind": "exe-installer", "silentArgs": ["/S"] },
+      { "match": "OLC.Desktop.*.exe", "kind": "exe" }
+    ],
+    "macos": [{ "match": "OLC.Desktop-*-arm64-mac.zip", "kind": "zip", "arch": "arm64" }],
+    "linux": [
+      { "match": "OLC.Desktop-*.AppImage", "kind": "appimage", "arch": "x86_64" },
+      { "match": "OLC.Desktop-*-arm64.AppImage", "kind": "appimage", "arch": "aarch64" }
+    ]
+  },
+  "android": { "package": "app.web.olcai.mobile", "signerSha256": [] },
+  "windows": { "exe": "OLC Desktop.exe", "uninstallDisplayName": "OLC Desktop" },
+  "macos": { "bundleId": "app.web.olcai.desktop", "app": "OLC Desktop.app" }
+}

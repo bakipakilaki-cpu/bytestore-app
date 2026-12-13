@@ -1,0 +1,41 @@
+{
+  "id": "brick-launcher",
+  "name": { "en": "Brick Launcher", "sr": "Brick Launcher" },
+  "developer": "Branko Popović",
+  "icon": "https://raw.githubusercontent.com/bakipakilaki-cpu/Brick-Launcher/main/build/icon.png",
+  "screenshots": [],
+  "summary": {
+    "en": "Minecraft launcher with mod browsing from Modrinth and CurseForge, every mod loader, skins and separate instances.",
+    "sr": "Minecraft pokretač sa pretragom modova sa Modrinth-a i CurseForge-a, svim učitavačima modova, skinovima i odvojenim instancama."
+  },
+  "description": {
+    "en": "Brick Launcher runs Minecraft with Vanilla, Fabric, Quilt, Forge or NeoForge, each instance in its own folder. Search Modrinth and CurseForge for mods, modpacks, resource packs and shaders and install them in one click; Modrinth .mrpack modpacks become a new instance. You can also add your own mods, packs and worlds.\n\nSign in with a Microsoft account or play with an offline account (singleplayer, LAN and offline-mode servers). Microsoft sign-in needs your own Azure app ID, set in Settings.\n\nIt finds the Java you have and downloads the right one when a version needs it. Each instance has a server list that matches Minecraft's own, with live status. When a launch fails on a missing mod, it can find and install the right one. A skin library with classic and slim skins is included. Downloads are checked by SHA-1.",
+    "sr": "Brick Launcher pokreće Minecraft sa Vanilla, Fabric, Quilt, Forge ili NeoForge učitavačem, svaku instancu u posebnom folderu. Pretražite Modrinth i CurseForge za modove, modpakove, pakete tekstura i šejdere i instalirajte ih jednim klikom; Modrinth .mrpack modpakovi postaju nova instanca. Možete dodati i svoje modove, pakete i svetove.\n\nPrijavite se Microsoft nalogom ili igrajte sa offline nalogom (jedan igrač, LAN i serveri u offline režimu). Za Microsoft prijavu potreban je vaš Azure ID aplikacije, koji se unosi u podešavanjima.\n\nPronalazi instaliranu Javu i preuzima odgovarajuću kada je verziji potrebna. Svaka instanca ima listu servera koja se poklapa sa onom u samom Minecraft-u, sa statusom uživo. Kada pokretanje padne zbog moda koji nedostaje, može da pronađe i instalira pravi. Uključena je biblioteka skinova (classic i slim). Preuzimanja se proveravaju SHA-1 heš vrednošću."
+  },
+  "categories": ["games"],
+  "links": { "source": "https://github.com/bakipakilaki-cpu/Brick-Launcher" },
+  "github": {
+    "repo": "bakipakilaki-cpu/Brick-Launcher",
+    "tagPrefix": "v",
+    "tagVersions": { "BrickRelase": "1.0.0" }
+  },
+  "assets": {
+    "windows": [
+      { "match": "Brick.Launcher-{version}-win.zip", "kind": "zip", "arch": "x64" },
+      { "match": "Brick.Launcher.Setup.{version}.exe", "kind": "exe-installer", "arch": "x64", "silentArgs": ["/S"] }
+    ],
+    "macos": [
+      { "match": "Brick.Launcher-{version}-arm64-mac.zip", "kind": "zip", "arch": "arm64" },
+      { "match": "Brick.Launcher-{version}-mac.zip", "kind": "zip", "arch": "x64" }
+    ],
+    "linux": [
+      { "match": "Brick.Launcher-{version}.AppImage", "kind": "appimage", "arch": "x86_64" },
+      { "match": "Brick-Launcher-{version}.Linux.AppImage", "kind": "appimage", "arch": "x86_64" },
+      { "match": "brick-launcher-{version}.tar.gz", "kind": "tar.gz", "arch": "x86_64" },
+      { "match": "brick.launcher-{version}.linux-tar.gz", "kind": "tar.gz", "arch": "x86_64" }
+    ]
+  },
+  "windows": { "exe": "Brick Launcher.exe", "uninstallDisplayName": "Brick Launcher" },
+  "macos": { "bundleId": "gg.brick.launcher", "app": "Brick Launcher.app" },
+  "linux": { "exe": "brick-launcher" }
+}

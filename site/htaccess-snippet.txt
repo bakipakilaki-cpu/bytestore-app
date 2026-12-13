@@ -1,0 +1,47 @@
+# ---------------------------------------------------------------------------
+# Bytestore: add these lines to the site's root .htaccess.
+# Put them AFTER the existing <FilesMatch "^(...|.*\.sh|...)$"> Require all denied
+# block: for files, a later <Files> section wins over an earlier <FilesMatch>.
+# The existing SPA rewrite already skips real files and folders (!-f, !-d), so
+# /api/catalog.json, /app/<id>/, /get/, /install.sh, /install.ps1 and
+# /.well-known/assetlinks.json are served as they are.
+# (Header needs mod_headers, which the current .htaccess already uses.)
+# ---------------------------------------------------------------------------
+
+# One-command installers. install.sh ends in .sh, which the block above denies,
+# so allow exactly this one file. Plain text, so `curl | sh` and `irm | iex` work.
+<Files "install.sh">
+  Require all granted
+  ForceType text/plain
+  Header set Content-Type "text/plain; charset=utf-8"
+  Header set Cache-Control "no-cache"
+</Files>
+<Files "install.ps1">
+  Require all granted
+  ForceType text/plain
+  Header set Content-Type "text/plain; charset=utf-8"
+  Header set Cache-Control "no-cache"
+</Files>
+
+# App catalog: always revalidate, so the app's If-None-Match (ETag) check sees
+# a new catalog at once and gets "304 Not Modified" otherwise.
+<Files "catalog.json">
+  ForceType application/json
+  Header set Content-Type "application/json; charset=utf-8"
+  Header set Cache-Control "no-cache"
+  Header set Access-Control-Allow-Origin "*"
+</Files>
+# If the host gzips JSON (mod_deflate), Apache adds "-gzip" to the ETag and the
+# 304 check can miss; the app then simply downloads the catalog again. Optional fix:
+# RequestHeader edit "If-None-Match" '^"((.*)-gzip)"$' '"$1", "$2"'
+
+# Android App Links (only present once store.json has androidCertSha256).
+<Files "assetlinks.json">
+  ForceType application/json
+  Header set Content-Type "application/json"
+</Files>
+
+# Not needed on the site (a list of generated files); hide it.
+<Files ".bytestore-build.json">
+  Require all denied
+</Files>

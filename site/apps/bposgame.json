@@ -1,0 +1,25 @@
+{
+  "id": "bposgame",
+  "name": { "en": "BraiPay POS Game", "sr": "BraiPay POS Game" },
+  "developer": "Branko Popović",
+  "icon": "",
+  "screenshots": [],
+  "summary": {
+    "en": "Play payment terminal for board games: tap NFC cards on your phone to pay, with a web dashboard for players and balances.",
+    "sr": "Terminal za plaćanje u igri za društvene igre: dodirnite NFC karticu telefonom da platite, uz veb kontrolnu tablu za igrače i stanja."
+  },
+  "description": {
+    "en": "BraiPay turns an Android phone with NFC into a play point-of-sale terminal for games like Monopoly. Tap physical NFC cards on the phone to pay, add or take money from a player's card, and keep track of every transaction. Supports RSD and EUR.\n\nThe web dashboard (bakipakilaki-cpu.github.io/BPOSGame) manages players and balances and connects to the phone over Bluetooth or local Wi-Fi. Newer versions add a play ATM with a card PIN and a slot machine, all with play money.\n\nNeeds a phone with NFC.",
+    "sr": "BraiPay pretvara Android telefon sa NFC-om u POS terminal za igru, za društvene igre kao što je Monopol. Dodirnite pravu NFC karticu telefonom da platite, dodajte ili oduzmite novac sa kartice igrača i pratite svaku transakciju. Podržava RSD i EUR.\n\nVeb kontrolna tabla (bakipakilaki-cpu.github.io/BPOSGame) upravlja igračima i stanjima i povezuje se sa telefonom preko Bluetooth-a ili lokalnog Wi-Fi-ja. Novije verzije dodaju bankomat sa PIN-om kartice i slot aparat, sve sa novcem za igru.\n\nPotreban je telefon sa NFC-om."
+  },
+  "categories": ["games"],
+  "links": {
+    "website": "https://bakipakilaki-cpu.github.io/BPOSGame/",
+    "source": "https://github.com/bakipakilaki-cpu/BPOSGame"
+  },
+  "github": { "repo": "bakipakilaki-cpu/BPOSGame", "tagPrefix": "v" },
+  "assets": {
+    "android": [{ "match": "BPOSGame-*.apk", "kind": "apk", "minSdk": 24 }]
+  },
+  "android": { "package": "com.aistudio.braipay.qxzrtv", "signerSha256": [] }
+}

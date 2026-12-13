@@ -1,0 +1,143 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Bytestore",
+  "mainBinaryName": "bytestore",
+  "version": "0.1.0",
+  "identifier": "rs.popovicbranko.bytestore",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "macOSPrivateApi": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Bytestore",
+        "width": 1180,
+        "height": 780,
+        "minWidth": 380,
+        "minHeight": 560,
+        "center": true,
+        "visible": true
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": "'self'",
+        "script-src": "'self'",
+        "style-src": "'self' 'unsafe-inline'",
+        "img-src": "'self' data: blob: https:",
+        "media-src": "'self'",
+        "font-src": "'self'",
+        "connect-src": "ipc: http://ipc.localhost",
+        "object-src": "'none'",
+        "base-uri": "'none'",
+        "form-action": "'none'",
+        "frame-src": "'none'"
+      },
+      "freezePrototype": true
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "app",
+      "dmg",
+      "nsis",
+      "msi",
+      "appimage",
+      "deb"
+    ],
+    "createUpdaterArtifacts": false,
+    "publisher": "Branko Popović",
+    "copyright": "© 2026 Branko Popović",
+    "category": "Utility",
+    "shortDescription": "Install, update and play apps",
+    "longDescription": "Bytestore installs, updates, downgrades, starts, shares and removes the apps in the Bytestore catalog.",
+    "homepage": "https://popovicbranko.com/get/",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "macOS": {
+      "minimumSystemVersion": "11.0"
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "displayLanguageSelector": false,
+        "languages": [
+          "English",
+          "Serbian"
+        ]
+      },
+      "wix": {
+        "language": [
+          "en-US"
+        ]
+      }
+    },
+    "linux": {
+      "deb": {
+        "section": "utils"
+      },
+      "appimage": {
+        "bundleMediaFramework": false
+      }
+    },
+    "android": {
+      "minSdkVersion": 26
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDg1MTExNDczNzQyODBFODgKUldTSURpaDBjeFFSaGV0TnVXUGVuRDMwZG51NEg1aUN3TGxyTXpQMGlkTmZFcW5RaHpEY3RKaXQK",
+      "endpoints": [
+        "https://github.com/bakipakilaki-cpu/bytestore-app/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    },
+    "deep-link": {
+      "desktop": {
+        "schemes": [
+          "bytestore"
+        ]
+      },
+      "mobile": [
+        {
+          "scheme": [
+            "https"
+          ],
+          "host": "popovicbranko.com",
+          "pathPrefix": [
+            "/app/"
+          ],
+          "appLink": true
+        },
+        {
+          "scheme": [
+            "bytestore"
+          ],
+          "host": "app",
+          "appLink": false
+        },
+        {
+          "scheme": [
+            "bytestore"
+          ],
+          "host": "install",
+          "appLink": false
+        }
+      ]
+    }
+  }
+}

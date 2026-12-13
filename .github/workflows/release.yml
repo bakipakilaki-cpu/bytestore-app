@@ -1,0 +1,228 @@
+# Builds Bytestore for Windows, macOS, Linux and Android when a tag like store-v0.1.0 is pushed,
+# and puts the files on a GitHub release with fixed names and latest.json (for the self-updater).
+# Signing turns on by itself when the secrets exist (see RELEASING.md).
+name: release
+
+on:
+  push:
+    tags: ["store-v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to build, e.g. store-v0.1.0 (must exist)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
+  CARGO_TERM_COLOR: always
+
+jobs:
+  desktop:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS
+            os: macos-latest
+            args: --target universal-apple-darwin --bundles app,dmg
+          - name: Windows
+            os: windows-latest
+            args: --bundles nsis,msi
+          - name: Linux
+            os: ubuntu-22.04
+            args: --bundles appimage,deb
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Version from the tag
+        shell: bash
+        run: |
+          v="${TAG#store-v}"
+          echo "VERSION=$v" >> "$GITHUB_ENV"
+          node -e "const f='src-tauri/tauri.conf.json',j=JSON.parse(require('fs').readFileSync(f));j.version=process.argv[1];require('fs').writeFileSync(f,JSON.stringify(j,null,2))" "$v"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.name == 'macOS' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Linux packages
+        if: matrix.name == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf libssl-dev libxdo-dev file
+
+      - run: npm ci
+
+      - name: Unit tests
+        run: cargo test --manifest-path src-tauri/Cargo.toml --lib
+
+      - name: macOS signing (only when the secrets exist)
+        if: matrix.name == 'macOS'
+        shell: bash
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          if [ -n "$APPLE_CERTIFICATE" ] && [ -n "$APPLE_SIGNING_IDENTITY" ]; then
+            for k in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY; do echo "$k<<EOF_$k" >> "$GITHUB_ENV"; printenv "$k" >> "$GITHUB_ENV"; echo "EOF_$k" >> "$GITHUB_ENV"; done
+            if [ -n "$APPLE_ID" ]; then
+              for k in APPLE_ID APPLE_PASSWORD APPLE_TEAM_ID; do echo "$k=$(printenv "$k")" >> "$GITHUB_ENV"; done
+            fi
+            echo "Signing with a Developer ID."
+          else
+            echo "No Apple certificate: the app is signed ad hoc (it runs, but macOS warns when it is opened from a browser download)."
+          fi
+
+      - name: Build
+        shell: bash
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          extra=()
+          if [ -n "$TAURI_SIGNING_PRIVATE_KEY" ]; then
+            extra=(--config '{"bundle":{"createUpdaterArtifacts":true}}')
+          else
+            echo "::warning::No updater key: the release has no self-update files."
+          fi
+          npx tauri build ${{ matrix.args }} "${extra[@]}"
+
+      - name: Collect files with fixed names
+        shell: bash
+        run: node scripts/collect-assets.mjs "${{ matrix.name }}" out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bytestore-${{ matrix.name }}
+          path: out/*
+          if-no-files-found: error
+
+  android:
+    name: Android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Version from the tag
+        shell: bash
+        run: |
+          v="${TAG#store-v}"
+          echo "VERSION=$v" >> "$GITHUB_ENV"
+          node -e "const f='src-tauri/tauri.conf.json',j=JSON.parse(require('fs').readFileSync(f));j.version=process.argv[1];require('fs').writeFileSync(f,JSON.stringify(j,null,2))" "$v"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: NDK
+        run: |
+          sdkmanager --install "ndk;27.1.12297006" "platforms;android-36" "build-tools;36.0.0"
+          echo "NDK_HOME=$ANDROID_SDK_ROOT/ndk/27.1.12297006" >> "$GITHUB_ENV"
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - run: npm ci
+
+      - name: Signing key (only when the secrets exist)
+        shell: bash
+        env:
+          ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE" ]; then
+            echo "::error::No Android key (secret ANDROID_KEYSTORE). Run set-github-secrets.command first: a debug-signed APK could never be updated."
+            exit 1
+          fi
+          echo "$ANDROID_KEYSTORE" | base64 -d > "$RUNNER_TEMP/bytestore.jks"
+          {
+            echo "storeFile=$RUNNER_TEMP/bytestore.jks"
+            echo "storePassword=$ANDROID_KEYSTORE_PASSWORD"
+            echo "keyAlias=$ANDROID_KEY_ALIAS"
+            echo "keyPassword=${ANDROID_KEY_PASSWORD:-$ANDROID_KEYSTORE_PASSWORD}"
+          } > src-tauri/gen/android/keystore.properties
+
+      - name: Build
+        run: npx tauri android build --apk
+
+      - name: Collect files with fixed names
+        run: node scripts/collect-assets.mjs Android out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bytestore-Android
+          path: out/*
+          if-no-files-found: error
+
+  release:
+    needs: [desktop, android]
+    if: ${{ !cancelled() && needs.desktop.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: files
+          merge-multiple: true
+
+      - name: latest.json and SHA256SUMS
+        run: |
+          node scripts/latest-json.mjs files "${TAG}" "https://github.com/${{ github.repository }}/releases/download/${TAG}"
+          (cd files && sha256sum Bytestore-* > SHA256SUMS.txt)
+          ls -la files
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="${TAG#store-v}"
+          notes="Bytestore $v. Download for your system at https://popovicbranko.com/get/"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" files/* --clobber
+          else
+            gh release create "$TAG" files/* --title "Bytestore $v" --notes "$notes" --verify-tag
+          fi

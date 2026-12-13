@@ -1,0 +1,71 @@
+{
+  "name": "Bytestore",
+  "site": "https://popovicbranko.com",
+  "page": "https://popovicbranko.com/get/",
+  "repo": "bakipakilaki-cpu/bytestore-app",
+  "tagPrefix": "store-v",
+  "includePrereleases": false,
+  "discord": "",
+  "icon": "",
+  "featured": [
+    "olc-ai",
+    "brick-launcher",
+    "bposgame"
+  ],
+  "androidPackage": "rs.popovicbranko.bytestore",
+  "androidCertSha256": [
+    "04:77:2C:EA:CA:9A:5D:14:8B:3A:56:9B:AB:BC:6B:0A:96:F9:BC:9F:8D:67:AB:B4:66:BC:F6:08:FA:4D:AA:FD"
+  ],
+  "macApp": "Bytestore.app",
+  "windowsDisplayName": "Bytestore",
+  "windowsExe": "bytestore.exe",
+  "linuxDesktopId": "rs.popovicbranko.bytestore.desktop",
+  "assets": {
+    "windows": [
+      {
+        "match": "Bytestore-Windows-Setup.exe",
+        "kind": "exe-installer",
+        "arch": "x64",
+        "silentArgs": [
+          "/S"
+        ]
+      },
+      {
+        "match": "Bytestore-Windows.msi",
+        "kind": "msi",
+        "arch": "x64"
+      }
+    ],
+    "macos": [
+      {
+        "match": "Bytestore-macOS.dmg",
+        "kind": "dmg",
+        "arch": "universal"
+      },
+      {
+        "match": "Bytestore-macOS.zip",
+        "kind": "zip",
+        "arch": "universal"
+      }
+    ],
+    "linux": [
+      {
+        "match": "Bytestore-Linux.AppImage",
+        "kind": "appimage",
+        "arch": "x86_64"
+      },
+      {
+        "match": "Bytestore-Linux.deb",
+        "kind": "deb",
+        "arch": "x86_64"
+      }
+    ],
+    "android": [
+      {
+        "match": "Bytestore-Android.apk",
+        "kind": "apk",
+        "minSdk": 26
+      }
+    ]
+  }
+}

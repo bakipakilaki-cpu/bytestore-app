@@ -1,0 +1,43 @@
+{
+  "id": "bips",
+  "name": {
+    "en": "Bips",
+    "sr": "Bips"
+  },
+  "developer": "Branko Popović",
+  "icon": "",
+  "screenshots": [],
+  "summary": {
+    "en": "IPS payment app for Serbia.",
+    "sr": "Aplikacija za IPS naplatu u Srbiji."
+  },
+  "description": {
+    "en": "Bips is an app for taking IPS payments in Serbia. This is an early test version (0.1.0).",
+    "sr": "Bips je aplikacija za IPS naplatu u Srbiji. Ovo je rana probna verzija (0.1.0)."
+  },
+  "categories": [
+    "tools"
+  ],
+  "links": {
+    "source": "https://github.com/bakipakilaki-cpu/Bips"
+  },
+  "github": {
+    "repo": "bakipakilaki-cpu/Bips",
+    "tagPrefix": "v",
+    "tagVersions": {
+      "apk": "0.1.0"
+    }
+  },
+  "assets": {
+    "android": [
+      {
+        "match": "Bips-*.apk",
+        "kind": "apk"
+      }
+    ]
+  },
+  "android": {
+    "package": "com.brankopopovic.bips",
+    "signerSha256": []
+  }
+}

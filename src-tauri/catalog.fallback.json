@@ -1,0 +1,688 @@
+{
+  "schema": 1,
+  "generated": "2026-12-13T08:31:19Z",
+  "site": "https://popovicbranko.com",
+  "store": {
+    "name": "Bytestore",
+    "repo": "bakipakilaki-cpu/bytestore-app",
+    "page": "https://popovicbranko.com/get/",
+    "discord": "",
+    "latest": null,
+    "files": {}
+  },
+  "categories": [
+    {
+      "id": "games",
+      "name": {
+        "en": "Games",
+        "sr": "Igre"
+      },
+      "icon": "gamepad"
+    },
+    {
+      "id": "tools",
+      "name": {
+        "en": "Tools",
+        "sr": "Alati"
+      },
+      "icon": "wrench"
+    },
+    {
+      "id": "education",
+      "name": {
+        "en": "Education",
+        "sr": "Obrazovanje"
+      },
+      "icon": "school"
+    }
+  ],
+  "featured": [
+    "olc-ai",
+    "brick-launcher",
+    "bposgame"
+  ],
+  "apps": [
+    {
+      "id": "bips",
+      "name": {
+        "en": "Bips",
+        "sr": "Bips"
+      },
+      "developer": "Branko Popović",
+      "icon": "",
+      "screenshots": [],
+      "summary": {
+        "en": "IPS payment app for Serbia.",
+        "sr": "Aplikacija za IPS naplatu u Srbiji."
+      },
+      "description": {
+        "en": "Bips is an app for taking IPS payments in Serbia. This is an early test version (0.1.0).",
+        "sr": "Bips je aplikacija za IPS naplatu u Srbiji. Ovo je rana probna verzija (0.1.0)."
+      },
+      "categories": [
+        "tools"
+      ],
+      "links": {
+        "source": "https://github.com/bakipakilaki-cpu/Bips"
+      },
+      "added": "2026-10-12",
+      "updated": "2026-10-12",
+      "android": {
+        "package": "com.brankopopovic.bips",
+        "signerSha256": []
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "date": "2026-10-12",
+          "channel": "stable",
+          "notes": {
+            "en": "IPs payment app for serbia.\nIps naplacivanje za srbiju"
+          },
+          "files": {
+            "android": {
+              "url": "https://github.com/bakipakilaki-cpu/Bips/releases/download/apk/Bips-0.1.0-debug.apk",
+              "size": 15190092,
+              "sha256": "a5cf7ae35a053d11bba42ae5f54ec5e4f0cf7fd755bf71da2aafa4c460df1080",
+              "kind": "apk"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "bposgame",
+      "name": {
+        "en": "BraiPay POS Game",
+        "sr": "BraiPay POS Game"
+      },
+      "developer": "Branko Popović",
+      "icon": "",
+      "screenshots": [],
+      "summary": {
+        "en": "Play payment terminal for board games: tap NFC cards on your phone to pay, with a web dashboard for players and balances.",
+        "sr": "Terminal za plaćanje u igri za društvene igre: dodirnite NFC karticu telefonom da platite, uz veb kontrolnu tablu za igrače i stanja."
+      },
+      "description": {
+        "en": "BraiPay turns an Android phone with NFC into a play point-of-sale terminal for games like Monopoly. Tap physical NFC cards on the phone to pay, add or take money from a player's card, and keep track of every transaction. Supports RSD and EUR.\n\nThe web dashboard (bakipakilaki-cpu.github.io/BPOSGame) manages players and balances and connects to the phone over Bluetooth or local Wi-Fi. Newer versions add a play ATM with a card PIN and a slot machine, all with play money.\n\nNeeds a phone with NFC.",
+        "sr": "BraiPay pretvara Android telefon sa NFC-om u POS terminal za igru, za društvene igre kao što je Monopol. Dodirnite pravu NFC karticu telefonom da platite, dodajte ili oduzmite novac sa kartice igrača i pratite svaku transakciju. Podržava RSD i EUR.\n\nVeb kontrolna tabla (bakipakilaki-cpu.github.io/BPOSGame) upravlja igračima i stanjima i povezuje se sa telefonom preko Bluetooth-a ili lokalnog Wi-Fi-ja. Novije verzije dodaju bankomat sa PIN-om kartice i slot aparat, sve sa novcem za igru.\n\nPotreban je telefon sa NFC-om."
+      },
+      "categories": [
+        "games"
+      ],
+      "links": {
+        "website": "https://bakipakilaki-cpu.github.io/BPOSGame/",
+        "source": "https://github.com/bakipakilaki-cpu/BPOSGame"
+      },
+      "added": "2026-09-02",
+      "updated": "2026-11-17",
+      "android": {
+        "package": "com.aistudio.braipay.qxzrtv",
+        "signerSha256": []
+      },
+      "versions": [
+        {
+          "version": "1.8",
+          "date": "2026-11-17",
+          "channel": "stable",
+          "notes": {
+            "en": "Šta je novo u verziji v1.8:\n- 💳 Obavezan PIN za naplatu preko 2.000 RSD na POS terminalu:\n  - Za iznose do 2.000 RSD plaćanje prolazi beskontaktno jednim dodirom (Tap & Go).\n  - Za iznose preko 2.000 RSD terminal automatski otvara PIN Pad i zahteva unos 4-cifrenog PIN-a kartice.\n  - Ako je PIN netačan, oglašava se zvučni signal greške i plaćanje se odbija.\n- 🎰 Prilagođene šanse na Slot Aparatu (30% dobitaka):\n  - Uklonjen automatski jackpot na svaki 3. spin.\n  - Normalni spinovi imaju 30% šanse za dobitak, sa češćim manjim dobicima (parovi 1.5x, voćkice 2.5x).\n  - 🚨 777 Mega Jackpot (10x) se sada dobija ISKLJUČIVO ako 3 puta tajno dodirnete naslov/karticu slot aparata!"
+          },
+          "files": {
+            "android": {
+              "url": "https://github.com/bakipakilaki-cpu/BPOSGame/releases/download/v1.8/BPOSGame-debug-latest.apk",
+              "size": 28126580,
+              "sha256": "9630a6a039c4651ac65246cc97a531bea7c4e213df5cbe2cfffaac4c510e1b4a",
+              "kind": "apk",
+              "minSdk": 24
+            }
+          }
+        },
+        {
+          "version": "1.7",
+          "date": "2026-11-16",
+          "channel": "stable",
+          "notes": {
+            "en": "Šta je novo u verziji v1.7:\n- 🎰 Novi Slot Aparat (Lucky 777 Slots / Voćkice):\n  - 3 iluminirana valjka sa autentičnim simbolima (7️⃣, 💎, 👑, 🔔, 🍇, 🍋, 🍒).\n  - Realistična animacija sa uzastopnim zaustavljanjem valjaka i mehaničkim zvukovima.\n  - Tabela isplata (777 = 10x, 💎 = 5x, 👑/🔔 = 3.5x, Voćkice = 2.5x, 2 ista = 1.5x).\n- 🕵️‍♂️ Potpuno skriven 777 Jackpot Cheat:\n  - Uklonjeni svi natpisi i bedževi o varanju/klikovima – dugme i ekran izgledaju 100% regularno!\n  - Svaki 3. spin automatski donosi 777 MEGA JACKPOT (10x).\n  - Tajni klik 3 puta na naslov slot aparata takođe nečujno naoružava 777 Jackpot za sledeći spin.\n- 👤 Ispravljen izbor igrača u kazinu:\n  - Trajna kartica za izbor aktivnog igrača na vrhu ekrana sa prikazom stanja i dugmetom 'Promeni ⇄'.\n  - Stanje i izbor igrača se više nikada ne gube nakon spina ili jackpota.\n- 🏧 Obavezan 4-cifreni PIN na Bankomatu:\n  - Pri kreiranju ili izdavanju kartice bira se 4-cifreni PIN (podrazumevano 1234).\n  - Bankomat zahteva unos tačnog PIN-a pre isplate gotovine.\n  - Dodato dugme 'Prikaži PIN' na bankomatu i u detaljima kartice."
+          },
+          "files": {
+            "android": {
+              "url": "https://github.com/bakipakilaki-cpu/BPOSGame/releases/download/v1.7/BPOSGame-debug-latest.apk",
+              "size": 28117881,
+              "sha256": "fd8784043b1cae76d8e6d787e74979f01c4942b396f5130ea654f0a7fe5315d9",
+              "kind": "apk",
+              "minSdk": 24
+            }
+          }
+        },
+        {
+          "version": "1.6",
+          "date": "2026-11-16",
+          "channel": "stable",
+          "notes": {
+            "en": "Šta je novo u verziji v1.6:\n- 🎰 Casino 3-Click Mega Jackpot: Svaki 3. klik na Zavrti donosi garantovani 10x 777 MEGA JACKPOT!\n- 🕵️‍♂️ Secret Logo Tap: Možeš i 3 puta kliknuti na Casino karticu/logo da odmah naoružaš Jackpot za sledeći spin.\n- 🎶 Zvučni efekti: Specijalna 777 pobednička melodija pri osvajanju Mega Jackpota.\n- 🏧 Bankomat & 50/50 Kazino iz prethodnih ažuriranja."
+          },
+          "files": {
+            "android": {
+              "url": "https://github.com/bakipakilaki-cpu/BPOSGame/releases/download/v1.6/BPOSGame-debug-latest.apk",
+              "size": 28103300,
+              "sha256": "afeb3d4858d946dd09999996c7a54aae66fbf89849ff9b0af2d672533a392e03",
+              "kind": "apk",
+              "minSdk": 24
+            }
+          }
+        },
+        {
+          "version": "1.5",
+          "date": "2026-11-01",
+          "channel": "stable",
+          "notes": {
+            "en": "Added full Serbian RSD ATM (Bankomat) with cash withdrawal, banknotes & receipts, plus Provably Fair 50/50 Double-or-Nothing Casino."
+          },
+          "files": {
+            "android": {
+              "url": "https://github.com/bakipakilaki-cpu/BPOSGame/releases/download/v1.5/BPOSGame-debug-latest.apk",
+              "size": 28098430,
+              "sha256": "64a7e8d17faf773441fae03dc76b44709efc6309cc246f83fb843f000023d715",
+              "kind": "apk",
+              "minSdk": 24
+            }
+          }
+        },
+        {
+          "version": "1.4",
+          "date": "2026-10-31",
+          "channel": "stable",
+          "notes": {
+            "en": "Configured official google-services.json for bp-technology with full Firebase App Distribution in-app support."
+          },
+          "files": {
+            "android": {
+              "url": "https://github.com/bakipakilaki-cpu/BPOSGame/releases/download/v1.4/BPOSGame-debug-latest.apk",
+              "size": 27151439,
+              "sha256": "f21b7ab57b085b2c3fc8ca324d59ed85eee618e38c3b16c9bf13b56f807d3ea9",
+              "kind": "apk",
+              "minSdk": 24
+            }
+          }
+        },
+        {
+          "version": "1.3",
+          "date": "2026-10-31",
+          "channel": "stable",
+          "notes": {
+            "en": "Added in-app Firebase App Distribution details, one-tap copy for Firebase Console, and in-app tester update checks."
+          },
+          "files": {
+            "android": {
+              "url": "https://github.com/bakipakilaki-cpu/BPOSGame/releases/download/v1.3/BPOSGame-debug-latest.apk",
+              "size": 27151439,
+              "sha256": "c5b177f2f88e35c6b13270a6ecb7fee31ddee93ec4735806ce43c393d7550a09",
+              "kind": "apk",
+              "minSdk": 24
+            }
+          }
+        },
+        {
+          "version": "1.2",
+          "date": "2026-09-04",
+          "channel": "stable",
+          "notes": {
+            "en": "Added local WiFi sync as a completely wireless alternative to Bluetooth."
+          },
+          "files": {
+            "android": {
+              "url": "https://github.com/bakipakilaki-cpu/BPOSGame/releases/download/v1.2/BPOSGame-debug-latest.apk",
+              "size": 25714169,
+              "sha256": "16f57224d415509d082d874cdfbcc017c268c15569e6cf7b4b045b0430c2cf6b",
+              "kind": "apk",
+              "minSdk": 24
+            }
+          }
+        },
+        {
+          "version": "1.1",
+          "date": "2026-09-03",
+          "channel": "stable",
+          "notes": {
+            "en": "Added runtime permissions for Bluetooth sync"
+          },
+          "files": {
+            "android": {
+              "url": "https://github.com/bakipakilaki-cpu/BPOSGame/releases/download/v1.1/BPOSGame-debug-latest.apk",
+              "size": 24412513,
+              "sha256": "b968311db90081a34393364e9a1b9436ac8b6506f81d8b0e7cd406dd5c0179a3",
+              "kind": "apk",
+              "minSdk": 24
+            }
+          }
+        },
+        {
+          "version": "1.0",
+          "date": "2026-09-02",
+          "channel": "stable",
+          "notes": {
+            "en": "Initial release with BLE and WebUSB support"
+          },
+          "files": {
+            "android": {
+              "url": "https://github.com/bakipakilaki-cpu/BPOSGame/releases/download/v1.0/BPOSGame-debug-latest.apk",
+              "size": 25188572,
+              "sha256": "716316168d4e588c2b0af801922f5821b93dbfbbf1d3e1efa5ec98d422050d50",
+              "kind": "apk",
+              "minSdk": 24
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "brick-launcher",
+      "name": {
+        "en": "Brick Launcher",
+        "sr": "Brick Launcher"
+      },
+      "developer": "Branko Popović",
+      "icon": "https://raw.githubusercontent.com/bakipakilaki-cpu/Brick-Launcher/main/build/icon.png",
+      "screenshots": [],
+      "summary": {
+        "en": "Minecraft launcher with mod browsing from Modrinth and CurseForge, every mod loader, skins and separate instances.",
+        "sr": "Minecraft pokretač sa pretragom modova sa Modrinth-a i CurseForge-a, svim učitavačima modova, skinovima i odvojenim instancama."
+      },
+      "description": {
+        "en": "Brick Launcher runs Minecraft with Vanilla, Fabric, Quilt, Forge or NeoForge, each instance in its own folder. Search Modrinth and CurseForge for mods, modpacks, resource packs and shaders and install them in one click; Modrinth .mrpack modpacks become a new instance. You can also add your own mods, packs and worlds.\n\nSign in with a Microsoft account or play with an offline account (singleplayer, LAN and offline-mode servers). Microsoft sign-in needs your own Azure app ID, set in Settings.\n\nIt finds the Java you have and downloads the right one when a version needs it. Each instance has a server list that matches Minecraft's own, with live status. When a launch fails on a missing mod, it can find and install the right one. A skin library with classic and slim skins is included. Downloads are checked by SHA-1.",
+        "sr": "Brick Launcher pokreće Minecraft sa Vanilla, Fabric, Quilt, Forge ili NeoForge učitavačem, svaku instancu u posebnom folderu. Pretražite Modrinth i CurseForge za modove, modpakove, pakete tekstura i šejdere i instalirajte ih jednim klikom; Modrinth .mrpack modpakovi postaju nova instanca. Možete dodati i svoje modove, pakete i svetove.\n\nPrijavite se Microsoft nalogom ili igrajte sa offline nalogom (jedan igrač, LAN i serveri u offline režimu). Za Microsoft prijavu potreban je vaš Azure ID aplikacije, koji se unosi u podešavanjima.\n\nPronalazi instaliranu Javu i preuzima odgovarajuću kada je verziji potrebna. Svaka instanca ima listu servera koja se poklapa sa onom u samom Minecraft-u, sa statusom uživo. Kada pokretanje padne zbog moda koji nedostaje, može da pronađe i instalira pravi. Uključena je biblioteka skinova (classic i slim). Preuzimanja se proveravaju SHA-1 heš vrednošću."
+      },
+      "categories": [
+        "games"
+      ],
+      "links": {
+        "source": "https://github.com/bakipakilaki-cpu/Brick-Launcher"
+      },
+      "added": "2026-08-26",
+      "updated": "2026-08-28",
+      "windows": {
+        "exe": "Brick Launcher.exe",
+        "uninstallDisplayName": "Brick Launcher"
+      },
+      "macos": {
+        "bundleId": "gg.brick.launcher",
+        "app": "Brick Launcher.app"
+      },
+      "linux": {
+        "exe": "brick-launcher"
+      },
+      "versions": [
+        {
+          "version": "1.1.0",
+          "date": "2026-08-28",
+          "channel": "stable",
+          "notes": {
+            "en": "Cross-platform release: Windows and Linux builds alongside macOS, plus a server list, mod autofix, and a Windows-blocking Java bug fixed.\nNew\n\nServer list. Each instance gets a Servers tab backed by the real servers.dat NBT file, so anything you add shows up on Minecraft's own multiplayer screen — and servers you add in game appear in the launcher. Live status over the Minecraft ping protocol: MOTD, player counts, version, latency, and the server favicon.\n\nMod autofix. When a launch dies on a dependency error, Brick reads the loader's own diagnosis (\"Install sodium, any 0.9.x version\"), finds the mod on Modrinth, picks a build matching both the constraint and your instance, and installs it in one click. Handles Fabric/Quilt and Forge/NeoForge formats. Offered automatically on a crash, or any time from the Console tab.\n\nLinux desktop integration. The .deb registers a menu entry through the package manager. AppImage and tar.gz have no installer, so the app adds its own menu entry and desktop shortcut on first run, installs the icon into the hicolor theme, and refreshes the desktop caches. It runs once, so deleting the shortcut doesn't bring it back — Settings → Desktop integration re-creates it on demand (useful after moving the AppImage).\n\nCurseForge works out of the box. No API key setup required.\n\nMicrosoft sign-in via device code. A short code you enter in the browser, which needs no redirect URI on the Azure app — only \"Allow public client flows\" — so the one-time…"
+          },
+          "files": {
+            "windows": [
+              {
+                "url": "https://github.com/bakipakilaki-cpu/Brick-Launcher/releases/download/v1.1.0/Brick.Launcher-1.1.0-win.zip",
+                "size": 111937851,
+                "sha256": "dd3dac37979796e70b2cdfb156179e33e83c3a874faba4527cda28ea84c84b88",
+                "kind": "zip",
+                "arch": "x64"
+              },
+              {
+                "url": "https://github.com/bakipakilaki-cpu/Brick-Launcher/releases/download/v1.1.0/Brick.Launcher.Setup.1.1.0.exe",
+                "size": 82603388,
+                "sha256": "592373fccc8eecf4c26e8dbd44e78561d4f7ad481e38a7deb0a1e6c821bdf6bd",
+                "kind": "exe-installer",
+                "arch": "x64",
+                "silentArgs": [
+                  "/S"
+                ]
+              }
+            ],
+            "macos": [
+              {
+                "url": "https://github.com/bakipakilaki-cpu/Brick-Launcher/releases/download/v1.1.0/Brick.Launcher-1.1.0-arm64-mac.zip",
+                "size": 96108907,
+                "sha256": "328f5a36d63c47424943e93a1f5db1e5e49fdfcb52f6e4a79e79920ae201a622",
+                "kind": "zip",
+                "arch": "arm64"
+              },
+              {
+                "url": "https://github.com/bakipakilaki-cpu/Brick-Launcher/releases/download/v1.1.0/Brick.Launcher-1.1.0-mac.zip",
+                "size": 100736100,
+                "sha256": "4a0826bb23e260a5c08c74ad3b1af63bc01a46e86b4fd8a3cefd14928f1d96ee",
+                "kind": "zip",
+                "arch": "x64"
+              }
+            ],
+            "linux": [
+              {
+                "url": "https://github.com/bakipakilaki-cpu/Brick-Launcher/releases/download/v1.1.0/Brick.Launcher-1.1.0.AppImage",
+                "size": 108675509,
+                "sha256": "6f67bc493bce7b68a027afbcf56ba804355330b55b1ad488159fcbbdd4672536",
+                "kind": "appimage",
+                "arch": "x86_64"
+              },
+              {
+                "url": "https://github.com/bakipakilaki-cpu/Brick-Launcher/releases/download/v1.1.0/brick-launcher-1.1.0.tar.gz",
+                "size": 103120899,
+                "sha256": "ceb5c8851eba5ea38b6b4a267deb63352fd8925ec67d07fdbf77067a0848cd6d",
+                "kind": "tar.gz",
+                "arch": "x86_64"
+              }
+            ]
+          }
+        },
+        {
+          "version": "1.0.0",
+          "date": "2026-08-26",
+          "channel": "stable",
+          "files": {
+            "windows": {
+              "url": "https://github.com/bakipakilaki-cpu/Brick-Launcher/releases/download/BrickRelase/Brick.Launcher-1.0.0-win.zip",
+              "size": 111443741,
+              "sha256": "6c7ca11c9abdcc7fd5a1e088da04260e0753dc262efa86cc6637f1f3b3804055",
+              "kind": "zip",
+              "arch": "x64"
+            },
+            "macos": {
+              "url": "https://github.com/bakipakilaki-cpu/Brick-Launcher/releases/download/BrickRelase/Brick.Launcher-1.0.0-mac.zip",
+              "size": 100241823,
+              "sha256": "794af243cc9f0108fe2454a7aee3a674b3ae9cd302d1fa8b3f52754be1964727",
+              "kind": "zip",
+              "arch": "x64"
+            },
+            "linux": [
+              {
+                "url": "https://github.com/bakipakilaki-cpu/Brick-Launcher/releases/download/BrickRelase/Brick-Launcher-1.0.0.Linux.AppImage",
+                "size": 108671428,
+                "sha256": "05aa2023b26c503bec6a435c1f7ec3a10423275c9b094cf4ff5deb6326bb555a",
+                "kind": "appimage",
+                "arch": "x86_64"
+              },
+              {
+                "url": "https://github.com/bakipakilaki-cpu/Brick-Launcher/releases/download/BrickRelase/brick.launcher-1.0.0.linux-tar.gz",
+                "size": 102627332,
+                "sha256": "bacc82293ccee37db3a120b3f7cacc2cd5c45db33325c9dccc8c32db97f40819",
+                "kind": "tar.gz",
+                "arch": "x86_64"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "olc-ai",
+      "name": {
+        "en": "OLC AI",
+        "sr": "OLC AI"
+      },
+      "developer": "Branko Popović",
+      "icon": "https://olcai.web.app/icon.svg",
+      "screenshots": [],
+      "summary": {
+        "en": "AI assistant that can see your screen, with a shortcut overlay, chat and a coding studio. Desktop and Android.",
+        "sr": "AI asistent koji vidi vaš ekran, sa malim prozorom na prečicu, četom i prostorom za programiranje. Za računar i Android."
+      },
+      "description": {
+        "en": "OLC Desktop is an AI assistant that can see your screen. Press the global shortcut (Cmd+Shift+S on macOS, Win+Shift+S or Alt+Shift+S on Windows and Linux) to open a small overlay over any app. It also has chat, a coding studio, and mouse and command automation on your computer.\n\nModels: OLC Fast (Groq) and OLC Smart (Gemini). Paid plans are activated with a code.\n\nOLC Phone for Android opens the web version, olcai.web.app.",
+        "sr": "OLC Desktop je AI asistent koji vidi vaš ekran. Pritisnite globalnu prečicu (Cmd+Shift+S na macOS-u, Win+Shift+S ili Alt+Shift+S na Windows-u i Linux-u) i iznad bilo koje aplikacije otvoriće se mali prozor. Ima i čet, prostor za programiranje i automatsko upravljanje mišem i komandama na računaru.\n\nModeli: OLC Fast (Groq) i OLC Smart (Gemini). Plaćeni paketi se aktiviraju kodom.\n\nOLC Phone za Android otvara veb verziju, olcai.web.app."
+      },
+      "categories": [
+        "tools"
+      ],
+      "links": {
+        "website": "https://olcai.web.app/",
+        "source": "https://github.com/bakipakilaki-cpu/OLC-AI"
+      },
+      "added": "2026-12-02",
+      "updated": "2026-12-02",
+      "android": {
+        "package": "app.web.olcai.mobile",
+        "signerSha256": []
+      },
+      "windows": {
+        "exe": "OLC Desktop.exe",
+        "uninstallDisplayName": "OLC Desktop"
+      },
+      "macos": {
+        "bundleId": "app.web.olcai.desktop",
+        "app": "OLC Desktop.app"
+      },
+      "versions": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-02",
+          "channel": "stable",
+          "notes": {
+            "en": "Installers for macOS (DMG/ZIP), Windows (EXE), Linux (AppImage), and Android (APK). Includes Gmail AI (read/send/reply/trash/mark/search), Gemini Account Auto-Link, Extensions (OpenVSX + VSIX import), API Keys & Credits Admin Console, and File Creation Modal."
+          },
+          "files": {
+            "android": {
+              "url": "https://github.com/bakipakilaki-cpu/OLC-AI/releases/download/v1.0.1/OLC-Phone-1.0.0.apk",
+              "size": 4881079,
+              "sha256": "432a3b394496b121649b51af181cc8f6a037e4777db4a257fa9bd5c1936f2260",
+              "kind": "apk",
+              "minSdk": 26
+            },
+            "windows": [
+              {
+                "url": "https://github.com/bakipakilaki-cpu/OLC-AI/releases/download/v1.0.1/OLC.Desktop.Setup.1.0.0.exe",
+                "size": 169240586,
+                "sha256": "ed2d8dd99511aa13b12946d227bedeb1ae5ffdcc79907498f38933e74f22d562",
+                "kind": "exe-installer",
+                "silentArgs": [
+                  "/S"
+                ]
+              },
+              {
+                "url": "https://github.com/bakipakilaki-cpu/OLC-AI/releases/download/v1.0.1/OLC.Desktop.1.0.0.exe",
+                "size": 169074673,
+                "sha256": "f19a872b5b649a5493fa89541d208991d3bdd249c8be81f3383bb529fc078f71",
+                "kind": "exe"
+              }
+            ],
+            "macos": {
+              "url": "https://github.com/bakipakilaki-cpu/OLC-AI/releases/download/v1.0.1/OLC.Desktop-1.0.0-arm64-mac.zip",
+              "size": 95184744,
+              "sha256": "2c92e73e96f0d70c778d44b6af76614fd0067e203f3d99460e07467a13c84537",
+              "kind": "zip",
+              "arch": "arm64"
+            },
+            "linux": [
+              {
+                "url": "https://github.com/bakipakilaki-cpu/OLC-AI/releases/download/v1.0.1/OLC.Desktop-1.0.0.AppImage",
+                "size": 108171081,
+                "sha256": "87b7b5095b54c58e2925fa08b0d435c3b9481a468fd26c5970191ab810382263",
+                "kind": "appimage",
+                "arch": "x86_64"
+              },
+              {
+                "url": "https://github.com/bakipakilaki-cpu/OLC-AI/releases/download/v1.0.1/OLC.Desktop-1.0.0-arm64.AppImage",
+                "size": 108553579,
+                "sha256": "c3ca500be3fa5f7066a1760d61d8bacb51853af6727004030c7902ea7a78a953",
+                "kind": "appimage",
+                "arch": "aarch64"
+              }
+            ]
+          }
+        },
+        {
+          "version": "1.0.0",
+          "date": "2026-12-02",
+          "channel": "stable",
+          "notes": {
+            "en": "Official OLC Desktop (.dmg, .exe, .AppImage) and OLC Phone (.apk) installers."
+          },
+          "files": {
+            "android": {
+              "url": "https://github.com/bakipakilaki-cpu/OLC-AI/releases/download/v1.0.0/OLC-Phone-1.0.0.apk",
+              "size": 4881079,
+              "sha256": "432a3b394496b121649b51af181cc8f6a037e4777db4a257fa9bd5c1936f2260",
+              "kind": "apk",
+              "minSdk": 26
+            },
+            "windows": [
+              {
+                "url": "https://github.com/bakipakilaki-cpu/OLC-AI/releases/download/v1.0.0/OLC.Desktop.Setup.1.0.0.exe",
+                "size": 169222514,
+                "sha256": "c5589673a4553f16e9f9a031b3ca5f9777de8ca635f46380079029a9c4219508",
+                "kind": "exe-installer",
+                "silentArgs": [
+                  "/S"
+                ]
+              },
+              {
+                "url": "https://github.com/bakipakilaki-cpu/OLC-AI/releases/download/v1.0.0/OLC.Desktop.1.0.0.exe",
+                "size": 169056597,
+                "sha256": "f4b257ae4d7dd9af4ec33c71cf3c69ee09c9655e756607e8c472547cd93a7b1d",
+                "kind": "exe"
+              }
+            ],
+            "macos": {
+              "url": "https://github.com/bakipakilaki-cpu/OLC-AI/releases/download/v1.0.0/OLC.Desktop-1.0.0-arm64-mac.zip",
+              "size": 95174304,
+              "sha256": "57dff018c7d075727022caafc86a34a02383a9c6438d3259c89196f709a8330c",
+              "kind": "zip",
+              "arch": "arm64"
+            },
+            "linux": [
+              {
+                "url": "https://github.com/bakipakilaki-cpu/OLC-AI/releases/download/v1.0.0/OLC.Desktop-1.0.0.AppImage",
+                "size": 108158768,
+                "sha256": "4042c4bf82ff597cd0e3261a9c03edda790bca95759f902515c4d08f4991f299",
+                "kind": "appimage",
+                "arch": "x86_64"
+              },
+              {
+                "url": "https://github.com/bakipakilaki-cpu/OLC-AI/releases/download/v1.0.0/OLC.Desktop-1.0.0-arm64.AppImage",
+                "size": 108545362,
+                "sha256": "312cd4c2faf322890a44c8287ff3118d553eb0baa4b2b9ade0c5741825b1ab11",
+                "kind": "appimage",
+                "arch": "aarch64"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pb-classroom",
+      "name": {
+        "en": "PB Classroom",
+        "sr": "PB Classroom"
+      },
+      "developer": "Branko Popović",
+      "icon": "",
+      "screenshots": [],
+      "summary": {
+        "en": "Full-screen school desktop for classroom computers, with Google school services, split screen and quick homework sending. In Serbian.",
+        "sr": "Školska radna površina preko celog ekrana za računare u učionici, sa Google školskim servisima, podeljenim ekranom i brzim slanjem domaćih zadataka."
+      },
+      "description": {
+        "en": "PB Classroom turns a classroom computer into a simple school desktop for students and teachers. It runs in full screen (kiosk mode) with a desktop, taskbar and Start menu, and it cannot be closed by accident with Cmd+Q or Alt+F4, only with its own Exit button.\n\nOpen several windows side by side: 50:50 split, a 2x2 grid, or ready layouts such as Classroom + Docs. \"Send to teacher\" fills in the subject, title, your name, class, the teacher's email and a link to your work, then opens Gmail with the message ready to send.\n\nWhen the app closes it deletes cookies, sign-ins, passwords, history and cache, so the next student starts clean. A built-in store adds learning tools such as GeoGebra, Scratch, Wikipedia, Duolingo and PhET, or any web address. Light or dark theme at every start. The whole interface is in Serbian (Latin).",
+        "sr": "PB Classroom pretvara računar u učionici u jednostavnu školsku radnu površinu za učenike i nastavnike. Radi preko celog ekrana (kiosk režim), sa radnom površinom, trakom zadataka i Start menijem, i ne može slučajno da se zatvori sa Cmd+Q ili Alt+F4, već samo svojim dugmetom za izlaz.\n\nViše prozora jedan pored drugog: podela 50:50, mreža 2x2 ili gotovi rasporedi kao što je Učionica + Dokumenti. „Pošalji nastavniku” popunjava predmet, naslov, ime i prezime, odeljenje, imejl nastavnika i link ka radu, pa otvara Gmail sa porukom spremnom za slanje.\n\nPri zatvaranju aplikacija briše kolačiće, prijave, lozinke, istoriju i keš, pa sledeći učenik počinje od nule. Ugrađena prodavnica dodaje obrazovne alate kao što su GeoGebra, Scratch, Vikipedija, Duolingo i PhET, ili bilo koju veb adresu. Svetla ili tamna tema pri svakom pokretanju. Ceo interfejs je na srpskom (latinica)."
+      },
+      "categories": [
+        "education"
+      ],
+      "links": {
+        "source": "https://github.com/bakipakilaki-cpu/PB-Classroom"
+      },
+      "added": "2026-09-10",
+      "updated": "2026-09-11",
+      "windows": {
+        "exe": "PB Classroom.exe"
+      },
+      "macos": {
+        "bundleId": "com.popovicbranko.pbclassroom",
+        "app": "PB Classroom.app"
+      },
+      "linux": {
+        "exe": "pbclass-app"
+      },
+      "versions": [
+        {
+          "version": "1.1.0",
+          "date": "2026-09-11",
+          "channel": "stable",
+          "notes": {
+            "en": "PB Classroom v1.1.0 - Školski OS Kiosk Režim\n\nZvanično izdanje PB Classroom v1.1.0 sa rešenom Google prijavom (otklonjen problem 'This browser or app may not be secure').\nKarakteristike:\n- Puni ekran i Kiosk režim: Zaštićen izlazak iz aplikacije sa automatskim brisanjem svih kolačića, lozinki i sesije nakon završetka časa.\n- Google Integracija (Docs / Učionica / Gmail / Disk): Rešena direktna prijava preko Google-a sa automatskim i trenutnim zatvaranjem ('insta-close').\n- Pošalji nastavniku: Automatizacija predaje školskih domaćih zadataka, generisanje zvaničnih digitalnih potvrda i slanje putem školske pošte.\n- Razdeljeni ekran (Split Screen): 50:50, 2x2 mreža i kaskadni raspored prozora za istovremeni rad u Učionici i Dokumentima.\n- 100% Srpski jezik (Latinica) sa biranjem Tamnog ili Svetlog režima pri svakom pokretanju.\nPreuzimanje:\n- Windows Prenosiva verzija: PB-Classroom-1.1.0-Windows.exe\n- Windows ZIP paket: PB-Classroom-1.1.0-Windows.zip\n- Linux: PB-Classroom-1.1.0-Linux.tar.gz\n- macOS: PB-Classroom-1.1.0-macOS.zip"
+          },
+          "files": {
+            "windows": [
+              {
+                "url": "https://github.com/bakipakilaki-cpu/PB-Classroom/releases/download/v1.1.0/PB-Classroom-1.1.0-Windows.zip",
+                "size": 114457575,
+                "sha256": "140169ab382f32043c6af8cffb8a67441881ae3d6cc1aeb65552e1e0cfbe4826",
+                "kind": "zip",
+                "arch": "x64"
+              },
+              {
+                "url": "https://github.com/bakipakilaki-cpu/PB-Classroom/releases/download/v1.1.0/PB-Classroom-1.1.0-Windows.exe",
+                "size": 75634572,
+                "sha256": "aaaabd9e2eb623db72a265672201d9ca8a66f6b628abf5458d726ed3e2b25ccd",
+                "kind": "exe",
+                "arch": "x64"
+              }
+            ],
+            "macos": {
+              "url": "https://github.com/bakipakilaki-cpu/PB-Classroom/releases/download/v1.1.0/PB-Classroom-1.1.0-macOS.zip",
+              "size": 101880288,
+              "sha256": "d8e31c8e8d87a624c48020d27c92fb86738762d7147439073c0523536c573074",
+              "kind": "zip"
+            },
+            "linux": {
+              "url": "https://github.com/bakipakilaki-cpu/PB-Classroom/releases/download/v1.1.0/PB-Classroom-1.1.0-Linux.tar.gz",
+              "size": 105663622,
+              "sha256": "a54acf72869527dcfb8c33490d16064e7d56a3fa519ecec98d2e84dfbb53d2b6",
+              "kind": "tar.gz",
+              "arch": "x86_64"
+            }
+          }
+        },
+        {
+          "version": "1.0.0",
+          "date": "2026-09-10",
+          "channel": "stable",
+          "notes": {
+            "en": "PB Classroom v1.0.0 - Školski OS Kiosk Režim\n\nZvanično izdanje PB Classroom aplikacije za školske računarske kabinete i učionice.\nKarakteristike:\n- Puni ekran i Kiosk režim: Zaštićen izlazak iz aplikacije sa automatskim brisanjem svih kolačića, lozinki i sesije nakon završetka časa.\n- Google Integracija (Docs / Učionica / Gmail / Disk): Početna direktna prijava preko Google-a sa automatskim i trenutnim zatvaranjem ('insta-close').\n- Pošalji nastavniku: Automatizacija predaje školskih domaćih zadataka, generisanje zvaničnih digitalnih potvrda i slanje putem školske pošte.\n- Razdeljeni ekran (Split Screen): 50:50, 2x2 mreža i kaskadni raspored prozora za istovremeni rad u Učionici i Dokumentima.\n- 100% Srpski jezik (Latinica) sa biranjem Tamnog ili Svetlog režima pri svakom pokretanju.\nPreuzimanje:\n- Windows: PB-Classroom-v1.0.0-Windows.zip\n- Linux: PB-Classroom-v1.0.0-Linux.tar.gz\n- macOS: PB-Classroom-v1.0.0-macOS.zip"
+          },
+          "files": {
+            "windows": [
+              {
+                "url": "https://github.com/bakipakilaki-cpu/PB-Classroom/releases/download/v1.0.0/PB-Classroom-1.0.0-Windows.zip",
+                "size": 114457577,
+                "sha256": "fcf86bc8b9caf07d9d6eeb68ab592dda1008735b45fc64c10e616eb3bb5ec7d9",
+                "kind": "zip",
+                "arch": "x64"
+              },
+              {
+                "url": "https://github.com/bakipakilaki-cpu/PB-Classroom/releases/download/v1.0.0/PB-Classroom-1.0.0-Windows.exe",
+                "size": 75633922,
+                "sha256": "729e547b865dd3b3c4d124e661ca7b025119da151fae2f40a7c43b4c831fc1b0",
+                "kind": "exe",
+                "arch": "x64"
+              }
+            ],
+            "macos": {
+              "url": "https://github.com/bakipakilaki-cpu/PB-Classroom/releases/download/v1.0.0/PB-Classroom-1.0.0-macOS.zip",
+              "size": 101880293,
+              "sha256": "30634b01492938d7c8dee9306bdd709296add51ae9ecbe3a8b426b3eb2ec83ee",
+              "kind": "zip"
+            },
+            "linux": {
+              "url": "https://github.com/bakipakilaki-cpu/PB-Classroom/releases/download/v1.0.0/PB-Classroom-1.0.0-Linux.tar.gz",
+              "size": 105663577,
+              "sha256": "410ce2a0b295c2e861e1c9479f28c3d17e4538a2877c41dbc05e4f11297deaae",
+              "kind": "tar.gz",
+              "arch": "x86_64"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "bytestore-site",
+  "private": true,
+  "type": "module",
+  "description": "Builds the Bytestore catalog, share pages and installers for popovicbranko.com",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node build-catalog.mjs",
+    "test": "node --test test/"
+  }
+}

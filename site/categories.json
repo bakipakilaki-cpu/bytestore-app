@@ -1,0 +1,5 @@
+[
+  { "id": "games", "name": { "en": "Games", "sr": "Igre" }, "icon": "gamepad" },
+  { "id": "tools", "name": { "en": "Tools", "sr": "Alati" }, "icon": "wrench" },
+  { "id": "education", "name": { "en": "Education", "sr": "Obrazovanje" }, "icon": "school" }
+]

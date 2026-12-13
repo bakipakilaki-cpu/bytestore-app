@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-emu-launch"
+description = "Enables the emu_launch command without any pre-configured scope."
+commands.allow = ["emu_launch"]
+
+[[permission]]
+identifier = "deny-emu-launch"
+description = "Denies the emu_launch command without any pre-configured scope."
+commands.deny = ["emu_launch"]

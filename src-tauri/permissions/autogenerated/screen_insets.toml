@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-screen-insets"
+description = "Enables the screen_insets command without any pre-configured scope."
+commands.allow = ["screen_insets"]
+
+[[permission]]
+identifier = "deny-screen-insets"
+description = "Denies the screen_insets command without any pre-configured scope."
+commands.deny = ["screen_insets"]
